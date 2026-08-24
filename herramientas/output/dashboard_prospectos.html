@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar de Concesionarias - Leads para Leandro Bevilacqua</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 30px 0; }
+        .dashboard-header { background: #0f172a; color: #fff; border-radius: 16px; padding: 30px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .kpi-card { background: #ffffff; border-radius: 14px; padding: 22px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; transition: transform 0.2s; }
+        .kpi-card:hover { transform: translateY(-3px); }
+        .kpi-number { font-size: 36px; font-weight: 800; }
+        .kpi-label { color: #64748b; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 6px; }
+        .table-card { background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.06); padding: 25px; }
+        .badge-danger { background-color: #ef4444; color: #fff; padding: 6px 12px; border-radius: 20px; font-weight: 700; }
+        .badge-warning { background-color: #f59e0b; color: #fff; padding: 6px 12px; border-radius: 20px; font-weight: 700; }
+        .badge-success { background-color: #10b981; color: #fff; padding: 6px 12px; border-radius: 20px; font-weight: 700; }
+        .badge-zone { background-color: #1e293b; color: #fff; padding: 5px 10px; border-radius: 6px; font-size: 12px; }
+        .agency-title { font-size: 16px; font-weight: 700; color: #0f172a; }
+        .phone-chip { background: #e0f2fe; color: #0369a1; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; display: inline-block; }
+        .btn-success { background: #16a34a; border-color: #16a34a; border-radius: 20px; }
+        .btn-success:hover { background: #15803d; }
+        .table-row-ready { background-color: #fcfdf8; }
+        .filter-btn { border-radius: 20px; font-weight: 700; margin-right: 6px; margin-bottom: 8px; font-size: 13px; padding: 7px 16px; }
+        .text-gold { color: #c58a2d !important; }
+        .pitch-preview-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 18px; margin-bottom: 25px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid" style="max-width: 1440px;">
+        
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="font-weight-bold mb-2"><i class="fa-solid fa-satellite-dish text-gold"></i> Radar de Concesionarias - Generador de Clientes</h2>
+                    <p class="mb-0 text-light opacity-80">Prospección automática de agencias de autos usados para ofrecer desarrollo web sincronizado con Mercado Libre.</p>
+                </div>
+                <div class="col-md-4 text-md-right mt-3 mt-md-0">
+                    <a href="concesionarias_prospectos.csv" download class="btn btn-warning font-weight-bold shadow-sm" style="border-radius: 20px; padding: 10px 20px;">
+                        <i class="fa-solid fa-file-excel"></i> Descargar Base en Excel (CSV)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="row">
+            <div class="col-md-4">
+                <div class="kpi-card">
+                    <div class="kpi-number text-primary">47</div>
+                    <div class="kpi-label">Agencias Detectadas</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="kpi-card border border-danger">
+                    <div class="kpi-number text-danger">47</div>
+                    <div class="kpi-label">🔥 Clientes Ideales (Sin Página Web)</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="kpi-card border border-success">
+                    <div class="kpi-number text-success">20</div>
+                    <div class="kpi-label">Con WhatsApp Directo Listo para Enviar</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje de Pitch Configurado -->
+        <div class="pitch-preview-box">
+            <h6 class="font-weight-bold text-dark mb-2"><i class="fa-solid fa-comment-dots text-success"></i> Mensaje de WhatsApp pre-configurado para el botón de contacto:</h6>
+            <div class="text-muted" style="white-space: pre-line; line-height: 1.5; font-size: 13px;">
+                "Hola [Nombre Agencia]! ¿Cómo estás? Te escribe Leandro Bevilacqua.
+                Te contacto porque vi tus vehículos en [Zona]. Me especializo en desarrollo web para agencias automotrices y creé un sistema que sincroniza automáticamente todo tu stock de Mercado Libre con tu propia página web en 1 clic.
+                Tu catálogo se actualiza solo (fotos en HD, precios y fichas técnicas) y cada auto tiene un botón para que te consulten a tu WhatsApp.
+                Demo en vivo: 👉 https://autocarril.com.ar/
+                ¿Te gustaría que te prepare una propuesta personalizada?"
+            </div>
+        </div>
+
+        <!-- Filtros y Búsqueda -->
+        <div class="table-card mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="🔍 Buscar por nombre, zona o dirección...">
+                </div>
+                <div class="col-md-8 text-md-right">
+                    <button class="btn btn-outline-dark filter-btn active" data-filter="all">Todas (47)</button>
+                    <button class="btn btn-success filter-btn" data-filter="ready">📱 Con WhatsApp Listo (20)</button>
+                    <button class="btn btn-danger filter-btn" data-filter="SIN_WEB">❌ Sin Web (47)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Resultados -->
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" id="leadsTable">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Concesionaria / Dirección</th>
+                            <th>Zona</th>
+                            <th>Contacto</th>
+                            <th>Estado Web</th>
+                            <th>Acciones Directas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#1</strong></td>
+                <td>
+                    <span class="agency-title">Almagro Motors</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Corrientes 4300</small>
+                </td>
+                <td><span class="badge badge-zone">CABA (Almagro)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4865-1100</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491148651100&text=Hola%20Almagro%20Motors!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20CABA%20(Almagro).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Almagro%20Motors%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Almagro%20Motors%20CABA%20(Almagro)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#2</strong></td>
+                <td>
+                    <span class="agency-title">Auto Haus San Martín</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. San Martín 2450</small>
+                </td>
+                <td><span class="badge badge-zone">GBA San Martín</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4755-1200</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491147551200&text=Hola%20Auto%20Haus%20San%20Mart%C3%ADn!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20GBA%20San%20Mart%C3%ADn.%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Auto%20Haus%20San%20Mart%C3%ADn%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Auto%20Haus%20San%20Mart%C3%ADn%20GBA%20San%20Mart%C3%ADn" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#3</strong></td>
+                <td>
+                    <span class="agency-title">Auto Líder Martínez</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Santa Fe 2300</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Norte (Martínez)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4792-6600</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491147926600&text=Hola%20Auto%20L%C3%ADder%20Mart%C3%ADnez!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Norte%20(Mart%C3%ADnez).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Auto%20L%C3%ADder%20Mart%C3%ADnez%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Auto%20L%C3%ADder%20Mart%C3%ADnez%20Zona%20Norte%20(Mart%C3%ADnez)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#4</strong></td>
+                <td>
+                    <span class="agency-title">Caballito Cars</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Rivadavia 5800</small>
+                </td>
+                <td><span class="badge badge-zone">CABA (Caballito)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4432-1100</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491144321100&text=Hola%20Caballito%20Cars!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20CABA%20(Caballito).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Caballito%20Cars%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Caballito%20Cars%20CABA%20(Caballito)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#5</strong></td>
+                <td>
+                    <span class="agency-title">Car Point Automotores</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Triunvirato 4120</small>
+                </td>
+                <td><span class="badge badge-zone">CABA (Villa Urquiza)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4521-9900</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491145219900&text=Hola%20Car%20Point%20Automotores!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20CABA%20(Villa%20Urquiza).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Car%20Point%20Automotores%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Car%20Point%20Automotores%20CABA%20(Villa%20Urquiza)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="USA_REDES" data-has-phone="yes">
+                <td><strong>#6</strong></td>
+                <td>
+                    <span class="agency-title">Castelar Motors</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Santa Rosa 1400</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Oeste (Castelar)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4629-4400</span>
+                </td>
+                <td><span class="badge badge-warning">⚠️ Solo Redes / ML</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491146294400&text=Hola%20Castelar%20Motors!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Oeste%20(Castelar).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Castelar%20Motors%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Castelar%20Motors%20Zona%20Oeste%20(Castelar)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#7</strong></td>
+                <td>
+                    <span class="agency-title">Córdoba Auto Red</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Colón 4200</small>
+                </td>
+                <td><span class="badge badge-zone">Córdoba Capital</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 351 480-1100</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5493514801100&text=Hola%20C%C3%B3rdoba%20Auto%20Red!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20C%C3%B3rdoba%20Capital.%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20C%C3%B3rdoba%20Auto%20Red%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/C%C3%B3rdoba%20Auto%20Red%20C%C3%B3rdoba%20Capital" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#8</strong></td>
+                <td>
+                    <span class="agency-title">Devoto Car Center</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Francisco Beiró 4800</small>
+                </td>
+                <td><span class="badge badge-zone">CABA (Villa Devoto)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4502-6600</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491145026600&text=Hola%20Devoto%20Car%20Center!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20CABA%20(Villa%20Devoto).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Devoto%20Car%20Center%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Devoto%20Car%20Center%20CABA%20(Villa%20Devoto)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#9</strong></td>
+                <td>
+                    <span class="agency-title">Lomas Car Center</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Meeks 850</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Sur (Lomas de Zamora)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4244-9900</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491142449900&text=Hola%20Lomas%20Car%20Center!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Sur%20(Lomas%20de%20Zamora).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Lomas%20Car%20Center%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Lomas%20Car%20Center%20Zona%20Sur%20(Lomas%20de%20Zamora)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#10</strong></td>
+                <td>
+                    <span class="agency-title">Morón Garage Multimarca</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Rivadavia 17800</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Oeste (Morón)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4483-2200</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491144832200&text=Hola%20Mor%C3%B3n%20Garage%20Multimarca!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Oeste%20(Mor%C3%B3n).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Mor%C3%B3n%20Garage%20Multimarca%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Mor%C3%B3n%20Garage%20Multimarca%20Zona%20Oeste%20(Mor%C3%B3n)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="USA_REDES" data-has-phone="yes">
+                <td><strong>#11</strong></td>
+                <td>
+                    <span class="agency-title">Norte Autos Multimarca</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Centenario 1820</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Norte (San Isidro)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4742-8800</span>
+                </td>
+                <td><span class="badge badge-warning">⚠️ Solo Redes / ML</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491147428800&text=Hola%20Norte%20Autos%20Multimarca!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Norte%20(San%20Isidro).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Norte%20Autos%20Multimarca%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Norte%20Autos%20Multimarca%20Zona%20Norte%20(San%20Isidro)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#12</strong></td>
+                <td>
+                    <span class="agency-title">Oeste Motors Usados</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. de Mayo 950</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Oeste (Ramos Mejía)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4658-3300</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491146583300&text=Hola%20Oeste%20Motors%20Usados!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Oeste%20(Ramos%20Mej%C3%ADa).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Oeste%20Motors%20Usados%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Oeste%20Motors%20Usados%20Zona%20Oeste%20(Ramos%20Mej%C3%ADa)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#13</strong></td>
+                <td>
+                    <span class="agency-title">Palermo Auto Selección</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Juan B. Justo 2200</small>
+                </td>
+                <td><span class="badge badge-zone">CABA (Palermo)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4774-3300</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491147743300&text=Hola%20Palermo%20Auto%20Selecci%C3%B3n!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20CABA%20(Palermo).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Palermo%20Auto%20Selecci%C3%B3n%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Palermo%20Auto%20Selecci%C3%B3n%20CABA%20(Palermo)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#14</strong></td>
+                <td>
+                    <span class="agency-title">Pilar Automotores Seminuevos</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Colectora Panamericana Km 50</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Norte (Pilar)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4890-2200</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491148902200&text=Hola%20Pilar%20Automotores%20Seminuevos!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Norte%20(Pilar).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Pilar%20Automotores%20Seminuevos%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Pilar%20Automotores%20Seminuevos%20Zona%20Norte%20(Pilar)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="USA_REDES" data-has-phone="yes">
+                <td><strong>#15</strong></td>
+                <td>
+                    <span class="agency-title">Quilmes Motors Usados</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Calchaquí 1850</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Sur (Quilmes)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4253-8800</span>
+                </td>
+                <td><span class="badge badge-warning">⚠️ Solo Redes / ML</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491142538800&text=Hola%20Quilmes%20Motors%20Usados!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Sur%20(Quilmes).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Quilmes%20Motors%20Usados%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Quilmes%20Motors%20Usados%20Zona%20Sur%20(Quilmes)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="USA_REDES" data-has-phone="yes">
+                <td><strong>#16</strong></td>
+                <td>
+                    <span class="agency-title">Rosario Cars Multimarca</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Pellegrini 3400</small>
+                </td>
+                <td><span class="badge badge-zone">Rosario (Santa Fe)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 341 485-2200</span>
+                </td>
+                <td><span class="badge badge-warning">⚠️ Solo Redes / ML</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5493414852200&text=Hola%20Rosario%20Cars%20Multimarca!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Rosario%20(Santa%20Fe).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Rosario%20Cars%20Multimarca%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Rosario%20Cars%20Multimarca%20Rosario%20(Santa%20Fe)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#17</strong></td>
+                <td>
+                    <span class="agency-title">San Justo Automóviles</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Illia 2900</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Oeste (San Justo)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4484-3300</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491144843300&text=Hola%20San%20Justo%20Autom%C3%B3viles!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Oeste%20(San%20Justo).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20San%20Justo%20Autom%C3%B3viles%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/San%20Justo%20Autom%C3%B3viles%20Zona%20Oeste%20(San%20Justo)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="USA_REDES" data-has-phone="yes">
+                <td><strong>#18</strong></td>
+                <td>
+                    <span class="agency-title">Sur Autos Seleccionados</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Hipólito Yrigoyen 4200</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Sur (Lanús)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4241-7700</span>
+                </td>
+                <td><span class="badge badge-warning">⚠️ Solo Redes / ML</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491142417700&text=Hola%20Sur%20Autos%20Seleccionados!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Sur%20(Lan%C3%BAs).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Sur%20Autos%20Seleccionados%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Sur%20Autos%20Seleccionados%20Zona%20Sur%20(Lan%C3%BAs)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#19</strong></td>
+                <td>
+                    <span class="agency-title">Urquiza Motors</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Olazábal 4900</small>
+                </td>
+                <td><span class="badge badge-zone">CABA (Villa Urquiza)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4522-7700</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491145227700&text=Hola%20Urquiza%20Motors!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20CABA%20(Villa%20Urquiza).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Urquiza%20Motors%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Urquiza%20Motors%20CABA%20(Villa%20Urquiza)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="table-row-ready" data-status="SIN_WEB" data-has-phone="yes">
+                <td><strong>#20</strong></td>
+                <td>
+                    <span class="agency-title">Vicente López Automóviles</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Av. Maipú 2100</small>
+                </td>
+                <td><span class="badge badge-zone">Zona Norte (V. López)</span></td>
+                <td>
+                    <span class="phone-chip"><i class="fa-solid fa-phone"></i> 11 4791-5500</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://api.whatsapp.com/send?phone=5491147915500&text=Hola%20Vicente%20L%C3%B3pez%20Autom%C3%B3viles!%20%C2%BFC%C3%B3mo%20est%C3%A1s%3F%20Te%20escribe%20Leandro%20Bevilacqua.%0A%0ATe%20contacto%20porque%20vi%20los%20excelentes%20veh%C3%ADculos%20que%20tienen%20en%20Zona%20Norte%20(V.%20L%C3%B3pez).%20Me%20especializo%20en%20desarrollo%20web%20para%20agencias%20automotrices%20y%20cre%C3%A9%20un%20sistema%20que%20sincroniza%20autom%C3%A1ticamente%20todo%20tu%20stock%20de%20Mercado%20Libre%20con%20tu%20propia%20p%C3%A1gina%20web%20en%201%20clic.%0A%0ATu%20cat%C3%A1logo%20se%20actualiza%20solo%20(con%20fotos%20en%20alta%20calidad%2C%20precios%20y%20fichas%20t%C3%A9cnicas)%20y%20cada%20auto%20tiene%20un%20bot%C3%B3n%20directo%20para%20que%20los%20clientes%20te%20consulten%20a%20tu%20WhatsApp.%0A%0APod%C3%A9s%20ver%20c%C3%B3mo%20funciona%20en%20vivo%20en%20la%20web%20que%20desarroll%C3%A9%3A%0A%F0%9F%91%89%20https%3A%2F%2Fautocarril.com.ar%2F%0A%0A%C2%BFTe%20gustar%C3%ADa%20que%20te%20prepare%20una%20propuesta%20personalizada%20para%20Vicente%20L%C3%B3pez%20Autom%C3%B3viles%3F" target="_blank" class="btn btn-sm btn-success font-weight-bold shadow-sm"><i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</a>
+                    <a href="https://www.google.com/maps/search/Vicente%20L%C3%B3pez%20Autom%C3%B3viles%20Zona%20Norte%20(V.%20L%C3%B3pez)" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#21</strong></td>
+                <td>
+                    <span class="agency-title">Agencia CABA - Capital Federal</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> CABA - Capital Federal</small>
+                </td>
+                <td><span class="badge badge-zone">CABA - Capital Federal</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Agencia%20CABA%20-%20Capital%20Federal%20CABA%20-%20Capital%20Federal%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Agencia%20CABA%20-%20Capital%20Federal%20CABA%20-%20Capital%20Federal%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#22</strong></td>
+                <td>
+                    <span class="agency-title">Agencia Córdoba Capital y Alrededores</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Córdoba Capital y Alrededores</small>
+                </td>
+                <td><span class="badge badge-zone">Córdoba Capital y Alrededores</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Agencia%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Agencia%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#23</strong></td>
+                <td>
+                    <span class="agency-title">Agencia GBA Norte (San Isidro / V. López / Tigre)</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Agencia%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Agencia%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#24</strong></td>
+                <td>
+                    <span class="agency-title">Agencia GBA Oeste (Morón / Ramos Mejía / Castelar)</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Oeste (Morón / Ramos Mejía / Castelar)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Oeste (Morón / Ramos Mejía / Castelar)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Agencia%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Agencia%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#25</strong></td>
+                <td>
+                    <span class="agency-title">Agencia GBA Sur (Lanús / Quilmes / Lomas)</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Sur (Lanús / Quilmes / Lomas)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Sur (Lanús / Quilmes / Lomas)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Agencia%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Agencia%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#26</strong></td>
+                <td>
+                    <span class="agency-title">Agencia Santa Fe / Rosario</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Santa Fe / Rosario</small>
+                </td>
+                <td><span class="badge badge-zone">Santa Fe / Rosario</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Agencia%20Santa%20Fe%20%2F%20Rosario%20Santa%20Fe%20%2F%20Rosario%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Agencia%20Santa%20Fe%20%2F%20Rosario%20Santa%20Fe%20%2F%20Rosario%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#27</strong></td>
+                <td>
+                    <span class="agency-title">Apex</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Apex%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Apex%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#28</strong></td>
+                <td>
+                    <span class="agency-title">AUTO GENERALI</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=AUTO%20GENERALI%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/AUTO%20GENERALI%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#29</strong></td>
+                <td>
+                    <span class="agency-title">AUTOCITY USADOS</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Córdoba Capital y Alrededores</small>
+                </td>
+                <td><span class="badge badge-zone">Córdoba Capital y Alrededores</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=AUTOCITY%20USADOS%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/AUTOCITY%20USADOS%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#30</strong></td>
+                <td>
+                    <span class="agency-title">Automóviles San Jorge Usados</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> CABA - Capital Federal</small>
+                </td>
+                <td><span class="badge badge-zone">CABA - Capital Federal</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Autom%C3%B3viles%20San%20Jorge%20Usados%20CABA%20-%20Capital%20Federal%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Autom%C3%B3viles%20San%20Jorge%20Usados%20CABA%20-%20Capital%20Federal%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#31</strong></td>
+                <td>
+                    <span class="agency-title">Beta Usados</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Beta%20Usados%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Beta%20Usados%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#32</strong></td>
+                <td>
+                    <span class="agency-title">EscobarFord</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Santa Fe / Rosario</small>
+                </td>
+                <td><span class="badge badge-zone">Santa Fe / Rosario</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=EscobarFord%20Santa%20Fe%20%2F%20Rosario%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/EscobarFord%20Santa%20Fe%20%2F%20Rosario%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#33</strong></td>
+                <td>
+                    <span class="agency-title">ESEA</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Oeste (Morón / Ramos Mejía / Castelar)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Oeste (Morón / Ramos Mejía / Castelar)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=ESEA%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/ESEA%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#34</strong></td>
+                <td>
+                    <span class="agency-title">Forest Car</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> CABA - Capital Federal</small>
+                </td>
+                <td><span class="badge badge-zone">CABA - Capital Federal</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Forest%20Car%20CABA%20-%20Capital%20Federal%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Forest%20Car%20CABA%20-%20Capital%20Federal%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#35</strong></td>
+                <td>
+                    <span class="agency-title">GP QUALITY</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Sur (Lanús / Quilmes / Lomas)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Sur (Lanús / Quilmes / Lomas)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=GP%20QUALITY%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/GP%20QUALITY%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#36</strong></td>
+                <td>
+                    <span class="agency-title">Grupo Darc</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> CABA - Capital Federal</small>
+                </td>
+                <td><span class="badge badge-zone">CABA - Capital Federal</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Grupo%20Darc%20CABA%20-%20Capital%20Federal%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Grupo%20Darc%20CABA%20-%20Capital%20Federal%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#37</strong></td>
+                <td>
+                    <span class="agency-title">Grupo Meucci</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Oeste (Morón / Ramos Mejía / Castelar)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Oeste (Morón / Ramos Mejía / Castelar)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Grupo%20Meucci%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Grupo%20Meucci%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#38</strong></td>
+                <td>
+                    <span class="agency-title">Grupo Sport Cars</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Grupo%20Sport%20Cars%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Grupo%20Sport%20Cars%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#39</strong></td>
+                <td>
+                    <span class="agency-title">JACK CARS - GRUPO JACK</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Sur (Lanús / Quilmes / Lomas)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Sur (Lanús / Quilmes / Lomas)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=JACK%20CARS%20-%20GRUPO%20JACK%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/JACK%20CARS%20-%20GRUPO%20JACK%20GBA%20Sur%20(Lan%C3%BAs%20%2F%20Quilmes%20%2F%20Lomas)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#40</strong></td>
+                <td>
+                    <span class="agency-title">Morocco Grow Shops</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Morocco%20Grow%20Shops%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Morocco%20Grow%20Shops%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#41</strong></td>
+                <td>
+                    <span class="agency-title">MT Tecnologia Accesorios</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Oeste (Morón / Ramos Mejía / Castelar)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Oeste (Morón / Ramos Mejía / Castelar)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=MT%20Tecnologia%20Accesorios%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/MT%20Tecnologia%20Accesorios%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#42</strong></td>
+                <td>
+                    <span class="agency-title">MUNDO MAIPU</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Córdoba Capital y Alrededores</small>
+                </td>
+                <td><span class="badge badge-zone">Córdoba Capital y Alrededores</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=MUNDO%20MAIPU%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/MUNDO%20MAIPU%20C%C3%B3rdoba%20Capital%20y%20Alrededores%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#43</strong></td>
+                <td>
+                    <span class="agency-title">Nave Motors</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Nave%20Motors%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Nave%20Motors%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#44</strong></td>
+                <td>
+                    <span class="agency-title">NM TAPICERIA</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Oeste (Morón / Ramos Mejía / Castelar)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Oeste (Morón / Ramos Mejía / Castelar)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=NM%20TAPICERIA%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/NM%20TAPICERIA%20GBA%20Oeste%20(Mor%C3%B3n%20%2F%20Ramos%20Mej%C3%ADa%20%2F%20Castelar)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#45</strong></td>
+                <td>
+                    <span class="agency-title">ORIO HNOS</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> Santa Fe / Rosario</small>
+                </td>
+                <td><span class="badge badge-zone">Santa Fe / Rosario</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=ORIO%20HNOS%20Santa%20Fe%20%2F%20Rosario%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/ORIO%20HNOS%20Santa%20Fe%20%2F%20Rosario%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#46</strong></td>
+                <td>
+                    <span class="agency-title">Servitools</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Servitools%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Servitools%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+            <tr class="" data-status="SIN_WEB" data-has-phone="no">
+                <td><strong>#47</strong></td>
+                <td>
+                    <span class="agency-title">Vendo su Auto uniendo duenos</span>
+                    <br><small class="text-muted"><i class="fa-solid fa-location-dot"></i> GBA Norte (San Isidro / V. López / Tigre)</small>
+                </td>
+                <td><span class="badge badge-zone">GBA Norte (San Isidro / V. López / Tigre)</span></td>
+                <td>
+                    <span class="text-muted font-italic">Revisar en Maps</span>
+                </td>
+                <td><span class="badge badge-danger">❌ Sin Página Web</span></td>
+                <td>
+                    <a href="https://www.google.com/search?q=Vendo%20su%20Auto%20uniendo%20duenos%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria%20telefono%20whatsapp" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i> Buscar Contacto</a>
+                    <a href="https://www.google.com/maps/search/Vendo%20su%20Auto%20uniendo%20duenos%20GBA%20Norte%20(San%20Isidro%20%2F%20V.%20L%C3%B3pez%20%2F%20Tigre)%20concesionaria" target="_blank" class="btn btn-sm btn-outline-info ml-1" title="Ver en Google Maps"><i class="fa-solid fa-map-location-dot"></i> Maps</a>
+                </td>
+            </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const val = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#leadsTable tbody tr');
+            rows.forEach(r => {
+                const text = r.textContent.toLowerCase();
+                r.style.display = text.includes(val) ? '' : 'none';
+            });
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'btn-dark'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const rows = document.querySelectorAll('#leadsTable tbody tr');
+                
+                rows.forEach(r => {
+                    if (filter === 'all') {
+                        r.style.display = '';
+                    } else if (filter === 'ready') {
+                        r.style.display = r.getAttribute('data-has-phone') === 'yes' ? '' : 'none';
+                    } else if (r.getAttribute('data-status') === filter) {
+                        r.style.display = '';
+                    } else {
+                        r.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

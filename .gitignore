@@ -1,0 +1,10 @@
+# Archivos sensibles y tokens de acceso
+public_html/data/ml_tokens.json
+public_html/data/pkce_verifier.txt
+
+# Sistema y temporales
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+scratch/
