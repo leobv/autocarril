@@ -92,7 +92,7 @@
     }
 
     .mobile-wa-btn {
-        background: #16a34a !important;
+        background: #0f172a !important;
         color: #ffffff !important;
         border-radius: 8px;
         text-align: center;
@@ -155,6 +155,11 @@
 
     .features-grid {
         margin-top: 30px;
+    }
+
+    .feature-icon-box {
+        margin-left: auto;
+        margin-right: auto;
     }
 
     /* =======================================================
@@ -316,11 +321,11 @@
 
     /* Botón flotante de WhatsApp en móviles */
     .floating-whatsapp-btn {
-        bottom: 20px;
-        right: 20px;
-        width: 52px;
-        height: 52px;
-        font-size: 28px;
+        bottom: 16px;
+        right: 16px;
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
     }
 
     .floating-wa-tooltip {

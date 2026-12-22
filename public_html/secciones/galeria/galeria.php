@@ -108,9 +108,6 @@ $total_vehiculos = count($autos);
                     <div class="car-card">
                         <div class="car-img-wrapper">
                             <span class="car-badge-brand"><?php echo htmlspecialchars($auto['brand']); ?></span>
-                            <?php if ($year): ?>
-                                <span class="car-badge-year"><?php echo $year; ?></span>
-                            <?php endif; ?>
                             <img src="<?php echo htmlspecialchars($img_url); ?>" alt="<?php echo $title; ?>" loading="lazy">
                         </div>
 
@@ -135,7 +132,6 @@ $total_vehiculos = count($autos);
                             </div>
 
                             <div class="car-price-box">
-                                <span class="price-label">Precio:</span>
                                 <span class="car-price <?php echo ($currency === 'USD') ? 'price-usd' : 'price-ars'; ?>">
                                     <?php echo $price_str; ?>
                                 </span>
@@ -146,7 +142,7 @@ $total_vehiculos = count($autos);
                                     <i class="fa-brands fa-whatsapp"></i> Consultar
                                 </a>
                                 <a href="<?php echo $permalink; ?>" target="_blank" class="btn-car-ml" title="Ver publicación en Mercado Libre">
-                                    <i class="fa-solid fa-bag-shopping"></i> Ver en ML
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver en ML
                                 </a>
                             </div>
                         </div>

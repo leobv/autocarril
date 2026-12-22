@@ -69,6 +69,8 @@ if (file_exists(ML_AUTOS_FILE)) {
         body { background-color: #eef2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding-top: 30px; padding-bottom: 50px; }
         .panel-custom { border-radius: 10px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 25px; overflow: hidden; }
         .panel-custom .panel-heading { font-weight: bold; font-size: 18px; padding: 15px 20px; }
+        .panel-custom > .panel-heading.bg-primary { background-color: #0f172a; color: #fff; border-color: #0f172a; }
+        .panel-custom > .panel-heading.bg-info { background-color: #334155; color: #fff; border-color: #334155; }
         .btn-meli { background: #ffe600; color: #333; font-weight: bold; border: none; }
         .btn-meli:hover { background: #ecd300; color: #111; }
         .car-thumb { width: 70px; height: 50px; object-fit: cover; border-radius: 4px; }
