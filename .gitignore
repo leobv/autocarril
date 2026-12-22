@@ -1,6 +1,10 @@
 # Archivos sensibles y tokens de acceso
 public_html/data/ml_tokens.json
 public_html/data/pkce_verifier.txt
+public_html/data/ml_status.json
+public_html/data/ml_sync.lock
+public_html/data/ml_token.lock
+public_html/data/autos.json
 
 # Sistema y temporales
 .DS_Store

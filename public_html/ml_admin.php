@@ -5,25 +5,44 @@
  */
 require_once __DIR__ . '/ml_config.php';
 
+// Iniciar flujo OAuth con PKCE solo cuando el usuario hace clic en Conectar/Re-vincular
+if (isset($_GET['action']) && $_GET['action'] === 'connect') {
+    $auth_url = ml_get_auth_url();
+    header('Location: ' . $auth_url);
+    exit;
+}
+
 $message = null;
 $message_type = 'info';
 
 // Procesar acción de sincronización manual
 if (isset($_POST['action']) && $_POST['action'] === 'sync') {
-    $res = ml_sync_items();
+    $res = ml_sync_items(false);
     if ($res['success']) {
         $message = "¡Sincronización completada! Se actualizaron {$res['total']} vehículos desde Mercado Libre.";
-        $message_type = 'success';
+        if (!empty($res['warning'])) {
+            $message .= ' (Aviso parcial: ' . $res['warning'] . ')';
+            $message_type = 'warning';
+        } else {
+            $message_type = 'success';
+        }
     } else {
         $message = "Error en la sincronización: " . $res['message'];
         $message_type = 'danger';
     }
 }
 
-// Obtener estado actual
+// Obtener estado actual (sin sobrescribir el verificador PKCE)
 $tokens = ml_get_tokens();
-$is_connected = ($tokens && !empty($tokens['access_token']));
-$auth_url = ml_get_auth_url();
+$token_status = ml_get_token_status();
+$sync_status = ml_get_status();
+$is_connected = $token_status['connected'];
+$needs_reauth = (
+    !$is_connected ||
+    (!empty($sync_status['needs_reauth'])) ||
+    ($token_status['is_expired'] && !$token_status['has_refresh_token'])
+);
+$connect_url = 'ml_admin.php?action=connect';
 
 $autos_data = array();
 $last_sync_time = null;
@@ -76,9 +95,22 @@ if (file_exists(ML_AUTOS_FILE)) {
         </div>
 
         <?php if ($message): ?>
-            <div class="alert alert-<?php echo $message_type; ?> alert-dismissible" role="alert">
+            <div class="alert alert-<?php echo htmlspecialchars($message_type); ?> alert-dismissible" role="alert">
                 <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <?php echo $message; ?>
+                <?php echo htmlspecialchars($message); ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($sync_status && isset($sync_status['success']) && $sync_status['success'] === false && !empty($sync_status['error'])): ?>
+            <div class="alert alert-danger" role="alert">
+                <strong><i class="fa fa-exclamation-triangle"></i> Último error de sincronización
+                <?php if (!empty($sync_status['last_attempt'])): ?>
+                    (<?php echo date('d/m/Y H:i:s', (int)$sync_status['last_attempt']); ?>)
+                <?php endif; ?>:</strong><br>
+                <?php echo htmlspecialchars($sync_status['error']); ?>
+                <?php if (!empty($sync_status['code'])): ?>
+                    <br><small>Código HTTP: <strong><?php echo (int)$sync_status['code']; ?></strong></small>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
 
@@ -90,30 +122,60 @@ if (file_exists(ML_AUTOS_FILE)) {
                         <i class="fa fa-plug"></i> Estado de Conexión
                     </div>
                     <div class="panel-body">
-                        <?php if ($is_connected): ?>
-                            <div style="display: flex; align-items: center; margin-bottom: 15px;">
-                                <span class="label label-success" style="font-size: 14px; padding: 6px 12px; margin-right: 10px;">
-                                    <i class="fa fa-check-circle"></i> CONECTADO
-                                </span>
-                                <?php if (!empty($tokens['user_id'])): ?>
-                                    <span class="text-muted">ID de Vendedor: <strong><?php echo htmlspecialchars($tokens['user_id']); ?></strong></span>
-                                <?php endif; ?>
-                            </div>
-                            <p class="text-muted" style="font-size: 13px;">
-                                Tu cuenta se encuentra enlazada y el sistema renueva los permisos automáticamente.
-                            </p>
-                            <a href="<?php echo htmlspecialchars($auth_url); ?>" class="btn btn-xs btn-default">
-                                <i class="fa fa-refresh"></i> Re-vincular cuenta
-                            </a>
-                        <?php else: ?>
+                        <?php if (!$is_connected): ?>
                             <div style="margin-bottom: 15px;">
                                 <span class="label label-danger" style="font-size: 14px; padding: 6px 12px;">
                                     <i class="fa fa-times-circle"></i> NO CONECTADO
                                 </span>
                             </div>
                             <p>Haz clic en el siguiente botón para autorizar a Autocarril a leer tus publicaciones de vehículos:</p>
-                            <a href="<?php echo htmlspecialchars($auth_url); ?>" class="btn btn-meli btn-lg btn-block" style="text-align: center;">
+                            <a href="<?php echo htmlspecialchars($connect_url); ?>" class="btn btn-meli btn-lg btn-block" style="text-align: center;">
                                 <i class="fa fa-handshake-o"></i> Conectar con Mercado Libre
+                            </a>
+                        <?php elseif ($needs_reauth): ?>
+                            <div style="margin-bottom: 15px;">
+                                <span class="label label-warning" style="font-size: 13px; padding: 6px 12px; display: inline-block; margin-bottom: 8px;">
+                                    <i class="fa fa-exclamation-triangle"></i> SESIÓN VENCIDA / REQUIERE RE-VINCULACIÓN
+                                </span>
+                                <?php if (!empty($token_status['user_id'])): ?>
+                                    <br><span class="text-muted">ID de Vendedor: <strong><?php echo htmlspecialchars($token_status['user_id']); ?></strong></span>
+                                <?php endif; ?>
+                            </div>
+                            <p class="text-danger" style="font-size: 13px;">
+                                El token de acceso de Mercado Libre venció o no pudo renovarse automáticamente. Volvé a vincular tu cuenta para restablecer la sincronización.
+                            </p>
+                            <p class="text-muted" style="font-size: 12px;">
+                                Refresh token guardado: <strong><?php echo $token_status['has_refresh_token'] ? 'Sí' : 'No'; ?></strong>
+                                <?php if (!empty($token_status['expires_at'])): ?>
+                                    &nbsp;|&nbsp; Vencimiento token: <strong><?php echo date('d/m/Y H:i:s', (int)$token_status['expires_at']); ?></strong>
+                                <?php endif; ?>
+                            </p>
+                            <a href="<?php echo htmlspecialchars($connect_url); ?>" class="btn btn-meli btn-lg btn-block" style="text-align: center;">
+                                <i class="fa fa-refresh"></i> Re-vincular con Mercado Libre
+                            </a>
+                        <?php else: ?>
+                            <div style="display: flex; align-items: center; margin-bottom: 15px; flex-wrap: wrap;">
+                                <span class="label label-success" style="font-size: 14px; padding: 6px 12px; margin-right: 10px;">
+                                    <i class="fa fa-check-circle"></i> CONECTADO
+                                </span>
+                                <?php if (!empty($token_status['user_id'])): ?>
+                                    <span class="text-muted">ID de Vendedor: <strong><?php echo htmlspecialchars($token_status['user_id']); ?></strong></span>
+                                <?php endif; ?>
+                            </div>
+                            <p class="text-muted" style="font-size: 13px; margin-bottom: 8px;">
+                                Tu cuenta se encuentra enlazada y el sistema renueva los permisos automáticamente.
+                            </p>
+                            <p class="text-muted" style="font-size: 12px;">
+                                Refresh token: <strong><?php echo $token_status['has_refresh_token'] ? 'Sí' : 'No'; ?></strong>
+                                &nbsp;|&nbsp;
+                                <?php if ($token_status['is_expired']): ?>
+                                    Token actual: <strong class="text-warning">Vencido (se renovará al sincronizar)</strong>
+                                <?php else: ?>
+                                    Vence: <strong><?php echo date('d/m/Y H:i:s', (int)$token_status['expires_at']); ?></strong>
+                                <?php endif; ?>
+                            </p>
+                            <a href="<?php echo htmlspecialchars($connect_url); ?>" class="btn btn-xs btn-default">
+                                <i class="fa fa-refresh"></i> Re-vincular cuenta
                             </a>
                         <?php endif; ?>
                     </div>

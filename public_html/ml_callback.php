@@ -54,6 +54,11 @@ if (isset($_GET['code']) && !empty($_GET['code'])) {
                     <div class="alert alert-success" style="text-align: left; margin-top: 20px;">
                         <strong><i class="fa fa-car"></i> Vehículos sincronizados:</strong> <?php echo (int)$sync_res['total']; ?> autos activos encontrados.
                     </div>
+                <?php elseif ($sync_res && !$sync_res['success']): ?>
+                    <div class="alert alert-warning" style="text-align: left; margin-top: 20px;">
+                        <strong><i class="fa fa-exclamation-triangle"></i> Aviso en la sincronización inicial:</strong><br>
+                        <?php echo htmlspecialchars(isset($sync_res['message']) ? $sync_res['message'] : 'No se pudieron sincronizar los vehículos.'); ?>
+                    </div>
                 <?php endif; ?>
 
                 <div style="margin-top: 30px;">
