@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../ml_config.php';
+require_once __DIR__ . '/brand_icons.php';
 
 // Obtener autos sincronizados de Mercado Libre
 $autos = ml_get_autos();
@@ -75,7 +76,7 @@ $total_vehiculos = count($autos);
                     <?php 
                         $filter_class = '.' . preg_replace('/[^a-zA-Z0-9_-]/', '', $marca_nombre);
                     ?>
-                    <li><a href="#" data-filter="<?php echo htmlspecialchars($filter_class); ?>"><?php echo htmlspecialchars($marca_nombre); ?> (<?php echo $cantidad; ?>)</a></li>
+                    <li><a href="#" data-filter="<?php echo htmlspecialchars($filter_class); ?>"><?php echo ml_get_brand_icon_svg($marca_nombre); ?><span><?php echo htmlspecialchars($marca_nombre); ?> (<?php echo $cantidad; ?>)</span></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>

@@ -4,6 +4,7 @@
 
 /* Importación y Tipografía Base */
 body {
+    padding-top: 74px;
     font-family: 'Plus Jakarta Sans', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     color: #334155;
     background-color: #ffffff;
@@ -47,21 +48,22 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-backdrop-filter: blur(12px);
     border: none;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    padding: 6px 0;
+    padding: 8px 0;
+    min-height: 0;
     transition: all 0.3s ease;
 }
 
 .navbar-brand {
-    padding: 4px 15px;
+    padding: 0 15px 0 0;
     height: auto;
     display: flex;
     align-items: center;
 }
 
 .brand-logo {
-    height: 58px;
+    height: 50px;
     width: auto;
-    max-width: 260px;
+    max-width: 240px;
     object-fit: contain;
     transition: transform 0.2s ease;
 }
@@ -83,10 +85,12 @@ h1, h2, h3, h4, h5, h6 {
 .header-contact-item {
     display: inline-flex;
     align-items: center;
-    padding: 7px 15px;
+    padding: 6px 13px;
     border-radius: 30px;
     font-size: 13px;
-    font-weight: 700;
+    line-height: 20px;
+    font-weight: 600;
+    white-space: nowrap;
     text-decoration: none !important;
     transition: all 0.25s ease;
 }
@@ -118,15 +122,18 @@ h1, h2, h3, h4, h5, h6 {
     color: #e5b567;
 }
 
-/* Enlaces de Navegación (sobrescribe borde celeste de main.css) */
+/* Enlaces de Navegación (sobrescribe padding-top/bottom 40px y borde celeste de main.css) */
 #main-menu.navbar-default .navbar-nav > li > a {
     color: #1e293b !important;
     font-weight: 600;
     font-size: 14px;
-    padding: 18px 16px !important;
-    border-top: 2px solid transparent !important;
+    line-height: 20px;
+    padding: 8px 14px !important;
+    border-top: none !important;
+    border-radius: 8px;
+    white-space: nowrap;
     background: transparent !important;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 #main-menu.navbar-default .navbar-nav > li > a:hover,
@@ -134,8 +141,44 @@ h1, h2, h3, h4, h5, h6 {
 #main-menu.navbar-default .navbar-nav > li.open > a,
 #main-menu.navbar-default .navbar-nav > li:hover > a {
     color: #c58a2d !important;
-    border-top-color: #c58a2d !important;
-    background: transparent !important;
+    background: #fef7ec !important;
+    border-top: none !important;
+}
+
+@media (min-width: 768px) {
+    #main-menu .container {
+        display: flex;
+        align-items: center;
+    }
+
+    #main-menu .container::before,
+    #main-menu .container::after {
+        display: none;
+    }
+
+    #main-menu .navbar-header {
+        float: none;
+    }
+
+    #main-menu .header-quick-contacts {
+        float: none;
+        margin-left: 16px;
+        padding-top: 0;
+    }
+
+    #main-menu .navbar-collapse {
+        margin-left: auto;
+        float: none !important;
+        padding: 0;
+    }
+
+    #main-menu.navbar-default .navbar-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        float: none;
+        margin: 0;
+    }
 }
 
 /* =========================================================
@@ -440,7 +483,9 @@ h1, h2, h3, h4, h5, h6 {
 #portfolio .portfolio-filter > li a,
 #portfolio .portfolio-filter > li:first-child a,
 #portfolio .portfolio-filter > li:last-child a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     padding: 8px 18px;
     border-radius: 30px !important;
     background: #ffffff !important;
@@ -473,6 +518,21 @@ h1, h2, h3, h4, h5, h6 {
 
 #portfolio .portfolio-filter > li a.active:after {
     display: none !important;
+}
+
+.brand-filter-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    flex-shrink: 0;
+    display: inline-block;
+    opacity: 0.82;
+    transition: opacity 0.2s ease;
+}
+
+#portfolio .portfolio-filter > li a:hover .brand-filter-icon,
+#portfolio .portfolio-filter > li a.active .brand-filter-icon {
+    opacity: 1;
 }
 
 /* Grid de Autos - 3 Columnas en Desktop */
@@ -997,25 +1057,24 @@ h1, h2, h3, h4, h5, h6 {
     right: 25px;
     width: 52px;
     height: 52px;
-    background: #0f172a;
+    background: #16a34a;
     color: #ffffff !important;
-    border: 1.5px solid rgba(197, 138, 45, 0.65);
+    border: none;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+    font-size: 26px;
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
     z-index: 9999;
     text-decoration: none !important;
     transition: all 0.25s ease;
 }
 
 .floating-whatsapp-btn:hover {
-    transform: translateY(-2px);
-    background: #c58a2d;
-    border-color: #c58a2d;
-    box-shadow: 0 10px 26px rgba(197, 138, 45, 0.35);
+    transform: translateY(-2px) scale(1.04);
+    background: #15803d;
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.45);
 }
 
 .floating-wa-tooltip {

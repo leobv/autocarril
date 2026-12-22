@@ -28,9 +28,9 @@
     <link href="css/owl.carousel.css" rel="stylesheet">
     <link href="css/owl.transitions.css" rel="stylesheet">
     <link href="css/prettyPhoto.css" rel="stylesheet">
-    <link href="css/main.css?v=20261222" rel="stylesheet">
-    <link href="css/mods.css?v=20261222" rel="stylesheet">
-    <link href="css/responsive.css?v=20261222" rel="stylesheet">
+    <link href="css/main.css?v=20261222c" rel="stylesheet">
+    <link href="css/mods.css?v=20261222c" rel="stylesheet">
+    <link href="css/responsive.css?v=20261222c" rel="stylesheet">
 
     <!--[if lt IE 9]>
     <script src="js/html5shiv.js"></script>

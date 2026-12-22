@@ -2,10 +2,32 @@
    AUTOCARRIL MÓVILES - ESTILOS RESPONSIVE (MÓVILES & TABLETS)
    ========================================================= */
 
+/* Laptops y Pantallas Medianas (max-width: 1199px) */
+@media (max-width: 1199px) {
+    #main-menu .header-quick-contacts {
+        margin-left: 10px;
+        gap: 6px;
+    }
+
+    .header-contact-item {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    #main-menu.navbar-default .navbar-nav > li > a {
+        padding: 8px 10px !important;
+        font-size: 13px;
+    }
+}
+
 /* Tablets y Pantallas Medianas (max-width: 991px) */
 @media (max-width: 991px) {
     .brand-logo {
         height: 46px;
+    }
+
+    .header-quick-contacts {
+        display: none !important;
     }
 
     .hero-section {
@@ -44,6 +66,7 @@
 /* Smartphones y Pantallas Chicas (max-width: 767px) */
 @media (max-width: 767px) {
     body {
+        padding-top: 64px;
         font-size: 14px;
     }
 
@@ -53,7 +76,7 @@
     }
 
     .navbar-brand {
-        padding: 6px 15px;
+        padding: 4px 15px;
     }
 
     .brand-logo {
@@ -81,8 +104,9 @@
         overflow-y: auto;
     }
 
-    #main-menu .navbar-nav > li > a {
-        padding: 12px 20px;
+    #main-menu.navbar-default .navbar-nav > li > a {
+        padding: 12px 20px !important;
+        border-radius: 0;
         border-bottom: 1px solid #f8fafc;
         font-size: 15px;
     }
@@ -193,9 +217,15 @@
         font-size: 15px;
     }
 
-    .portfolio-filter li a {
+    #portfolio .portfolio-filter > li a {
         padding: 6px 12px;
         font-size: 12px;
+        gap: 5px;
+    }
+
+    .brand-filter-icon {
+        width: 14px;
+        height: 14px;
     }
 
     /* Cada auto ocupa el 100% del ancho del móvil */
