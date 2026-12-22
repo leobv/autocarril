@@ -113,9 +113,15 @@ $total_vehiculos = count($autos);
                         </div>
 
                         <div class="car-content">
-                            <h3 class="car-title" title="<?php echo $title; ?>">
-                                <?php echo $title; ?>
-                            </h3>
+                            <?php $car_brand_icon = ml_get_brand_icon_svg($auto['brand'], 'car-title-brand-icon'); ?>
+                            <div class="car-title-row">
+                                <?php if ($car_brand_icon): ?>
+                                    <span class="car-title-brand-badge" aria-hidden="true"><?php echo $car_brand_icon; ?></span>
+                                <?php endif; ?>
+                                <h3 class="car-title" title="<?php echo $title; ?>">
+                                    <?php echo $title; ?>
+                                </h3>
+                            </div>
 
                             <div class="car-specs">
                                 <?php if ($year): ?>

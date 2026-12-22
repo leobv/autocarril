@@ -224,8 +224,8 @@
     }
 
     .brand-filter-icon {
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
     }
 
     /* Cada auto ocupa el 100% del ancho del móvil */
@@ -265,10 +265,14 @@
         padding: 16px !important;
     }
 
+    .car-title-row {
+        margin-bottom: 12px !important;
+    }
+
     .car-title {
         font-size: 16px !important;
         height: auto !important;
-        margin-bottom: 12px !important;
+        margin-bottom: 0 !important;
         white-space: normal !important;
         -webkit-line-clamp: 3;
     }
