@@ -108,20 +108,14 @@ $total_vehiculos = count($autos);
                 <div class="portfolio-item col-xs-12 col-sm-6 col-md-4 <?php echo $brand_clean; ?>" data-title="<?php echo strtolower($title); ?>" data-brand="<?php echo strtolower($auto['brand']); ?>" data-year="<?php echo $year; ?>">
                     <div class="car-card">
                         <div class="car-img-wrapper">
-                            <span class="car-badge-brand"><?php echo htmlspecialchars($auto['brand']); ?></span>
+                            <span class="car-badge-brand"><?php echo ml_get_brand_icon_svg($auto['brand'], 'car-badge-brand-icon'); ?><span><?php echo htmlspecialchars($auto['brand']); ?></span></span>
                             <img src="<?php echo htmlspecialchars($img_url); ?>" alt="<?php echo $title; ?>" loading="lazy">
                         </div>
 
                         <div class="car-content">
-                            <?php $car_brand_icon = ml_get_brand_icon_svg($auto['brand'], 'car-title-brand-icon'); ?>
-                            <div class="car-title-row">
-                                <?php if ($car_brand_icon): ?>
-                                    <span class="car-title-brand-badge" aria-hidden="true"><?php echo $car_brand_icon; ?></span>
-                                <?php endif; ?>
-                                <h3 class="car-title" title="<?php echo $title; ?>">
-                                    <?php echo $title; ?>
-                                </h3>
-                            </div>
+                            <h3 class="car-title" title="<?php echo $title; ?>">
+                                <?php echo $title; ?>
+                            </h3>
 
                             <div class="car-specs">
                                 <?php if ($year): ?>

@@ -265,14 +265,10 @@
         padding: 16px !important;
     }
 
-    .car-title-row {
-        margin-bottom: 12px !important;
-    }
-
     .car-title {
         font-size: 16px !important;
         height: auto !important;
-        margin-bottom: 0 !important;
+        margin-bottom: 12px !important;
         white-space: normal !important;
         -webkit-line-clamp: 3;
     }
