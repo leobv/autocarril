@@ -184,8 +184,10 @@ function ml_http_request($url, $token = null, $method = 'GET', $data = null) {
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+    curl_setopt($ch, CURLOPT_ENCODING, '');
     
     $headers = array(
         'Accept: application/json',
@@ -221,6 +223,84 @@ function ml_http_request($url, $token = null, $method = 'GET', $data = null) {
     
     $json = json_decode($response, true);
     return array('success' => ($http_code >= 200 && $http_code < 300), 'code' => $http_code, 'data' => $json, 'raw' => $response);
+}
+
+/**
+ * Realizar múltiples peticiones HTTP GET en paralelo con curl_multi
+ */
+function ml_http_multi_get($urls_by_key, $token = null) {
+    if (empty($urls_by_key)) {
+        return array();
+    }
+
+    if (!function_exists('curl_multi_init')) {
+        $results = array();
+        foreach ($urls_by_key as $key => $url) {
+            $results[$key] = ml_http_request($url, $token, 'GET');
+        }
+        return $results;
+    }
+
+    $headers = array(
+        'Accept: application/json',
+        'User-Agent: AutocarrilWeb/1.0'
+    );
+    if ($token) {
+        $headers[] = 'Authorization: Bearer ' . $token;
+    }
+
+    $mh = curl_multi_init();
+    $handles = array();
+
+    foreach ($urls_by_key as $key => $url) {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 20);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($ch, CURLOPT_ENCODING, '');
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_multi_add_handle($mh, $ch);
+        $handles[$key] = $ch;
+    }
+
+    $running = null;
+    do {
+        do {
+            $mrc = curl_multi_exec($mh, $running);
+        } while ($mrc === CURLM_CALL_MULTI_PERFORM);
+
+        if ($running > 0 && $mrc === CURLM_OK) {
+            if (curl_multi_select($mh, 1.0) === -1) {
+                usleep(10000);
+            }
+        }
+    } while ($running > 0 && $mrc === CURLM_OK);
+
+    $results = array();
+    foreach ($handles as $key => $ch) {
+        $response = curl_multi_getcontent($ch);
+        $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $error = curl_error($ch);
+        curl_multi_remove_handle($mh, $ch);
+        curl_close($ch);
+
+        if ($error) {
+            $results[$key] = array('success' => false, 'code' => $http_code, 'error' => $error, 'data' => null);
+        } else {
+            $json = is_string($response) ? json_decode($response, true) : null;
+            $results[$key] = array(
+                'success' => ($http_code >= 200 && $http_code < 300),
+                'code'    => $http_code,
+                'data'    => $json,
+                'raw'     => $response
+            );
+        }
+    }
+
+    curl_multi_close($mh);
+    return $results;
 }
 
 /**
@@ -458,6 +538,97 @@ function ml_get_valid_access_token() {
 }
 
 /**
+ * Convertir la respuesta de /items/{id} al formato usado por la web
+ */
+function ml_parse_item_to_auto($item) {
+    $brand = '';
+    $model = '';
+    $year = '';
+    $km = '';
+    $fuel = '';
+    $transmission = '';
+    $doors = '';
+    $color = '';
+
+    if (isset($item['attributes']) && is_array($item['attributes'])) {
+        foreach ($item['attributes'] as $attr) {
+            $aid = isset($attr['id']) ? strtoupper($attr['id']) : '';
+            $val = isset($attr['value_name']) ? $attr['value_name'] : '';
+
+            switch ($aid) {
+                case 'BRAND':
+                    $brand = $val;
+                    break;
+                case 'MODEL':
+                    $model = $val;
+                    break;
+                case 'VEHICLE_YEAR':
+                    $year = $val;
+                    break;
+                case 'KILOMETERS':
+                    $km = $val;
+                    break;
+                case 'FUEL_TYPE':
+                    $fuel = $val;
+                    break;
+                case 'TRANSMISSION':
+                    $transmission = $val;
+                    break;
+                case 'DOORS':
+                    $doors = $val;
+                    break;
+                case 'COLOR':
+                    $color = $val;
+                    break;
+            }
+        }
+    }
+
+    // Si no vino la marca, intentar inferirla del título
+    $title = isset($item['title']) ? $item['title'] : '';
+    if (empty($brand) && !empty($title)) {
+        $parts = explode(' ', trim($title));
+        $brand = $parts[0];
+    }
+
+    // Imagen en alta definición (siempre por HTTPS)
+    $picture_url = '';
+    if (!empty($item['pictures']) && is_array($item['pictures'])) {
+        $first_pic = $item['pictures'][0];
+        $picture_url = !empty($first_pic['secure_url']) ? $first_pic['secure_url'] : (isset($first_pic['url']) ? $first_pic['url'] : '');
+    }
+    if (empty($picture_url) && !empty($item['thumbnail'])) {
+        // Intentar mejorar calidad de thumbnail
+        $picture_url = str_replace('-I.jpg', '-O.jpg', $item['thumbnail']);
+    }
+    if (strpos($picture_url, 'http://') === 0) {
+        $picture_url = 'https://' . substr($picture_url, 7);
+    }
+
+    // Formatear precio
+    $price = isset($item['price']) ? (float)$item['price'] : 0;
+    $currency = isset($item['currency_id']) ? $item['currency_id'] : 'ARS';
+
+    return array(
+        'id'           => $item['id'],
+        'title'        => $title,
+        'permalink'    => isset($item['permalink']) ? $item['permalink'] : '',
+        'brand'        => ucfirst(trim($brand)),
+        'model'        => $model,
+        'year'         => $year,
+        'km'           => $km,
+        'fuel'         => $fuel,
+        'transmission' => $transmission,
+        'doors'        => $doors,
+        'color'        => $color,
+        'price'        => $price,
+        'currency'     => $currency,
+        'picture'      => $picture_url,
+        'status'       => isset($item['status']) ? $item['status'] : 'active'
+    );
+}
+
+/**
  * Sincronizar publicaciones de vehículos desde Mercado Libre
  * Nunca sobrescribe autos.json con vacío si ocurre un error de API o autenticación.
  */
@@ -617,118 +788,79 @@ function ml_sync_items($non_blocking = false) {
         return array('success' => true, 'total' => 0, 'autos' => array());
     }
 
-    // Consultar detalles de los ítems en bloques de 20 (máximo por llamada multi-get)
+    // Consultar detalles de los ítems de forma individual en lotes de 5
+    // (el endpoint multi-get /items?ids=... devuelve 410 Gone en la API de Mercado Libre)
     $autos = array();
-    $chunk_errors = array();
-    $last_chunk_code = 0;
-    $chunks = array_chunk($all_item_ids, 20);
+    $item_errors = array();
+    $last_item_code = 0;
+    $batches = array_chunk($all_item_ids, 5);
 
-    foreach ($chunks as $chunk) {
-        $ids_str = implode(',', $chunk);
-        $items_url = "https://api.mercadolibre.com/items?ids={$ids_str}&attributes=id,title,price,currency_id,permalink,thumbnail,pictures,attributes,status";
-        $items_res = ml_http_request($items_url, $access_token);
-
-        if (!$items_res['success'] || !is_array($items_res['data'])) {
-            $last_chunk_code = isset($items_res['code']) ? (int)$items_res['code'] : 0;
-            $chunk_errors[] = ml_extract_api_error($items_res, 'Error en /items');
-            continue;
+    foreach ($batches as $batch) {
+        $urls = array();
+        foreach ($batch as $item_id) {
+            $urls[$item_id] = 'https://api.mercadolibre.com/items/' . rawurlencode($item_id);
         }
 
-        foreach ($items_res['data'] as $item_wrapper) {
-            if (isset($item_wrapper['code']) && $item_wrapper['code'] == 200 && isset($item_wrapper['body'])) {
-                $item = $item_wrapper['body'];
+        $batch_results = ml_http_multi_get($urls, $access_token);
 
-                // Extraer atributos del auto
-                $brand = '';
-                $model = '';
-                $year = '';
-                $km = '';
-                $fuel = '';
-                $transmission = '';
-                $doors = '';
-                $color = '';
-
-                if (isset($item['attributes']) && is_array($item['attributes'])) {
-                    foreach ($item['attributes'] as $attr) {
-                        $aid = isset($attr['id']) ? strtoupper($attr['id']) : '';
-                        $val = isset($attr['value_name']) ? $attr['value_name'] : '';
-
-                        switch ($aid) {
-                            case 'BRAND':
-                                $brand = $val;
-                                break;
-                            case 'MODEL':
-                                $model = $val;
-                                break;
-                            case 'VEHICLE_YEAR':
-                                $year = $val;
-                                break;
-                            case 'KILOMETERS':
-                                $km = $val;
-                                break;
-                            case 'FUEL_TYPE':
-                                $fuel = $val;
-                                break;
-                            case 'TRANSMISSION':
-                                $transmission = $val;
-                                break;
-                            case 'DOORS':
-                                $doors = $val;
-                                break;
-                            case 'COLOR':
-                                $color = $val;
-                                break;
-                        }
+        // Si algún ítem devolvió 401 y aún no reintentamos auth, renovar token y reintentar
+        if (!$did_retry_auth) {
+            $auth_retry_urls = array();
+            foreach ($batch as $item_id) {
+                $r = isset($batch_results[$item_id]) ? $batch_results[$item_id] : null;
+                if ($r && isset($r['code']) && (int)$r['code'] == 401) {
+                    $auth_retry_urls[$item_id] = $urls[$item_id];
+                }
+            }
+            if (!empty($auth_retry_urls)) {
+                $retry_tok = ml_ensure_valid_access_token(true, $access_token);
+                if ($retry_tok['success'] && !empty($retry_tok['access_token'])) {
+                    $access_token = $retry_tok['access_token'];
+                    $did_retry_auth = true;
+                    $retried = ml_http_multi_get($auth_retry_urls, $access_token);
+                    foreach ($retried as $rk => $rv) {
+                        $batch_results[$rk] = $rv;
                     }
+                } else {
+                    return $fail_and_unlock(
+                        isset($retry_tok['error']) ? $retry_tok['error'] : 'No se pudo renovar la sesión con Mercado Libre.',
+                        isset($retry_tok['code']) ? (int)$retry_tok['code'] : 401,
+                        true
+                    );
                 }
+            }
+        }
 
-                // Si no vino la marca, intentar inferirla del título
-                if (empty($brand) && !empty($item['title'])) {
-                    $parts = explode(' ', trim($item['title']));
-                    $brand = $parts[0];
+        // Reintentar secuencialmente ítems con HTTP 429 (rate limit)
+        $rate_limited_ids = array();
+        foreach ($batch as $item_id) {
+            $r = isset($batch_results[$item_id]) ? $batch_results[$item_id] : null;
+            if ($r && isset($r['code']) && (int)$r['code'] == 429) {
+                $rate_limited_ids[] = $item_id;
+            }
+        }
+        if (!empty($rate_limited_ids)) {
+            usleep(500000);
+            $rl_count = count($rate_limited_ids);
+            foreach ($rate_limited_ids as $idx => $item_id) {
+                $batch_results[$item_id] = ml_http_request($urls[$item_id], $access_token, 'GET');
+                if ($idx < $rl_count - 1) {
+                    usleep(200000);
                 }
+            }
+        }
 
-                // Imagen en alta definición
-                $picture_url = '';
-                if (!empty($item['pictures']) && is_array($item['pictures'])) {
-                    $first_pic = $item['pictures'][0];
-                    $picture_url = !empty($first_pic['secure_url']) ? $first_pic['secure_url'] : (isset($first_pic['url']) ? $first_pic['url'] : '');
-                }
-                if (empty($picture_url) && !empty($item['thumbnail'])) {
-                    // Intentar mejorar calidad de thumbnail
-                    $picture_url = str_replace('-I.jpg', '-O.jpg', $item['thumbnail']);
-                }
-
-                // Formatear precio
-                $price = isset($item['price']) ? (float)$item['price'] : 0;
-                $currency = isset($item['currency_id']) ? $item['currency_id'] : 'ARS';
-
-                $autos[] = array(
-                    'id'           => $item['id'],
-                    'title'        => $item['title'],
-                    'permalink'    => $item['permalink'],
-                    'brand'        => ucfirst(trim($brand)),
-                    'model'        => $model,
-                    'year'         => $year,
-                    'km'           => $km,
-                    'fuel'         => $fuel,
-                    'transmission' => $transmission,
-                    'doors'        => $doors,
-                    'color'        => $color,
-                    'price'        => $price,
-                    'currency'     => $currency,
-                    'picture'      => $picture_url,
-                    'status'       => isset($item['status']) ? $item['status'] : 'active'
-                );
+        foreach ($batch as $item_id) {
+            $item_res = isset($batch_results[$item_id]) ? $batch_results[$item_id] : array('success' => false, 'code' => 0, 'error' => 'Sin respuesta');
+            if ($item_res['success'] && isset($item_res['data']) && is_array($item_res['data']) && !empty($item_res['data']['id'])) {
+                $autos[] = ml_parse_item_to_auto($item_res['data']);
             } else {
-                $w_code = isset($item_wrapper['code']) ? (int)$item_wrapper['code'] : 0;
+                $w_code = isset($item_res['code']) ? (int)$item_res['code'] : 0;
                 if ($w_code > 0) {
-                    $last_chunk_code = $w_code;
+                    $last_item_code = $w_code;
                 }
-                $w_msg = isset($item_wrapper['body']['message']) ? $item_wrapper['body']['message'] : 'No disponible';
-                $w_id = isset($item_wrapper['body']['id']) ? $item_wrapper['body']['id'] : '';
-                if (count($chunk_errors) < 5) {
-                    $chunk_errors[] = 'HTTP ' . $w_code . ($w_id ? ' (' . $w_id . ')' : '') . ': ' . $w_msg;
+                if (count($item_errors) < 5) {
+                    $item_errors[] = $item_id . ': ' . ml_extract_api_error($item_res, 'Error al leer publicación');
                 }
             }
         }
@@ -736,11 +868,11 @@ function ml_sync_items($non_blocking = false) {
 
     // Si había IDs pero no se pudo cargar ningún detalle, NO sobrescribir autos.json
     if (empty($autos)) {
-        $err_detail = !empty($chunk_errors) ? implode(' | ', array_slice($chunk_errors, 0, 3)) : 'Sin detalles válidos';
+        $err_detail = !empty($item_errors) ? implode(' | ', array_slice($item_errors, 0, 3)) : 'Sin detalles válidos';
         return $fail_and_unlock(
             'Se encontraron ' . count($all_item_ids) . ' publicaciones pero no se pudieron cargar sus detalles: ' . $err_detail,
-            $last_chunk_code,
-            false
+            $last_item_code,
+            ($last_item_code == 401 || $last_item_code == 403)
         );
     }
 
@@ -752,7 +884,7 @@ function ml_sync_items($non_blocking = false) {
     );
     ml_write_json_atomic(ML_AUTOS_FILE, $payload);
 
-    $warning = !empty($chunk_errors) ? implode(' | ', array_slice($chunk_errors, 0, 3)) : null;
+    $warning = !empty($item_errors) ? implode(' | ', array_slice($item_errors, 0, 3)) : null;
     ml_save_status(array(
         'last_attempt' => $now,
         'last_success' => $now,
